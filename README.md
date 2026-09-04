@@ -1,54 +1,58 @@
-# 🔐 Grupo 8 - Seguridad Informática
+# Seguridad Informática Grupo 8
 
-> **Trabajo Académico** — Análisis de puertos críticos, vectores de acceso físico y herramientas de auditoría.
+Trabajo académico y defensivo sobre exposición de servicios de red, vectores de acceso físico y recolección de evidencia para auditorías autorizadas en Windows y Linux.
 
----
+## Objetivo
 
-## 📁 Estructura del Proyecto
+Identificar configuraciones que aumentan la superficie de ataque y documentar controles preventivos. El material está orientado al análisis de riesgos y a la concienciación en laboratorios controlados; no constituye una guía de intrusión.
 
+## Alcance
+
+- Servicios y puertos seleccionados en Windows y Linux.
+- Riesgos asociados a configuraciones expuestas o sin autenticación adecuada.
+- Vectores físicos como dispositivos USB, periféricos de captura y equipos IoT.
+- Script de laboratorio para recopilar información del sistema durante una auditoría autorizada.
+- Recomendaciones de mitigación y controles de acceso.
+
+## Análisis de puertos
+
+### Windows
+
+| Puerto | Servicio estudiado | Enfoque defensivo |
+| --- | --- | --- |
+| 636 | LDAPS | Cifrado y validación de certificados |
+| 5357 | WSD | Descubrimiento y exposición de dispositivos |
+| 5000 | UPnP o servicios de desarrollo | Autenticación y restricción de interfaces |
+| 1434 | SQL Server Browser | Reducción de enumeración de servicios |
+| 49152 | RPC dinámico | Segmentación y reglas de firewall |
+
+### Linux
+
+| Puerto | Servicio estudiado | Enfoque defensivo |
+| --- | --- | --- |
+| 873 | rsync | Autenticación y exposición de módulos |
+| 9200 | Elasticsearch | Control de acceso y aislamiento de red |
+| 3690 | SVN | Permisos del repositorio y cifrado de transporte |
+| 5003 | FileMaker | Restricción de servicios de base de datos |
+| 8000 | Servidores HTTP de desarrollo | Evitar despliegues accidentales en interfaces públicas |
+
+## Vectores físicos
+
+El repositorio analiza el riesgo de dispositivos HID programables, unidades de arranque externas, capturadoras, cámaras IoT y almacenamiento portátil. Las medidas recomendadas incluyen control de puertos, arranque seguro, cifrado, inventario de periféricos, segmentación de red y políticas de mínimo privilegio.
+
+## Herramienta de auditoría
+
+`herramientas/lector_credenciales.bat` recopila información sensible del equipo y puede consultar configuraciones de red. Debe utilizarse únicamente en una máquina de laboratorio propia o con autorización escrita, sin credenciales reales y sin enviar resultados a terceros. Revisa `herramientas/README_herramienta.md` antes de cualquier ejecución.
+
+## Estructura
+
+```text
+puertos/windows/   Análisis de servicios en Windows
+puertos/linux/     Análisis de servicios en Linux
+perifericos/       Vectores físicos y mitigaciones
+herramientas/      Material de laboratorio para auditoría autorizada
 ```
-grupo8-seguridad-informatica/
-├── puertos/
-│   ├── windows/          # Análisis de 5 puertos críticos en Windows
-│   └── linux/            # Análisis de 5 puertos críticos en Linux
-├── perifericos/          # Análisis de 5 vectores físicos de acceso
-├── herramientas/
-│   └── lector_credenciales.bat  # Script de auditoría (uso educativo)
-└── README.md
-```
 
----
+## Uso autorizado
 
-## 🪟 5 Puertos Críticos en Windows
-
-| Puerto | Servicio | Riesgo |
-|--------|----------|--------|
-| 636    | LDAPS    | Intercepción de autenticación |
-| 5357   | WSD      | Enumeración de dispositivos |
-| 5000   | UPnP/Dev | Acceso a APIs sin autenticación |
-| 1434   | SQL Server Browser | Fingerprinting de BD |
-| 49152  | RPC Dinámico | Movimiento lateral |
-
-## 🐧 5 Puertos Críticos en Linux
-
-| Puerto | Servicio | Riesgo |
-|--------|----------|--------|
-| 873    | rsync    | Exfiltración de archivos |
-| 9200   | Elasticsearch | Acceso sin auth a datos |
-| 3690   | SVN      | Lectura de repositorios |
-| 5003   | FileMaker | Acceso a BD propietaria |
-| 8000   | HTTP Dev | Exposición de apps en desarrollo |
-
-## 🔌 5 Periféricos / Vectores Físicos
-
-1. **BadUSB (HID Emulation)** — Emula teclado para ejecutar comandos
-2. **CD/DVD USB Externo** — Arranque de SO live sin autenticación
-3. **Tarjeta de Captura HDMI** — Intercepta señal de video/datos
-4. **Cámaras IoT / Ethernet** — Acceso remoto por credenciales default
-5. **NAS de Bolsillo USB** — Exfiltración masiva de datos
-
----
-
-## ⚠️ Aviso Legal
-
-Este repositorio es **exclusivamente académico**. Todo el contenido fue desarrollado para la materia de Seguridad Informática. El uso de estas técnicas fuera de entornos de laboratorio controlados y sin autorización explícita es ilegal.
+Este contenido es exclusivamente académico. No ejecutes herramientas ni pruebes configuraciones en sistemas, redes o cuentas sin autorización explícita. Quien utilice el material es responsable de cumplir la legislación aplicable, las políticas institucionales y el alcance acordado de la auditoría.
